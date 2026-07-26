@@ -1,165 +1,1427 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap');
+
+
+/* =========================================================
+   1. COLOURS
+   ========================================================= */
+
+:root {
+    --black: #100d0e;
+    --espresso: #1b1517;
+    --espresso-light: #2c2225;
+
+    --ivory: #fffaf4;
+    --cream: #f8efe5;
+    --cream-dark: #eaded1;
+
+    --text: #31292b;
+    --text-soft: #6a5f61;
+
+    --rose: #d4839b;
+    --rose-light: #f0bdcb;
+    --rose-deep: #914c61;
+    --rose-dark: #71384a;
+
+    --gold: #d2b26f;
+    --gold-light: #ead6a5;
+
+    --border-light: rgba(145, 76, 97, 0.16);
+
+    --shadow-small: 0 8px 24px rgba(33, 20, 25, 0.08);
+    --shadow-medium: 0 16px 45px rgba(33, 20, 25, 0.13);
+    --shadow-large: 0 24px 70px rgba(0, 0, 0, 0.26);
+}
+
+
+/* =========================================================
+   2. GENERAL PAGE STYLING
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: Georgia, serif;
-    background-color: #2c2b2b;
+    min-height: 100vh;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background-color: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-.hero {
-    height: 100vh;
-    color: white;
-    background-image:
-        linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.2)),
-        url("Images/background photo.png");
-    background-size: cover;
-    background-position: center;
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    letter-spacing: 0.01em;
 }
+
+p {
+    margin-top: 0;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    color: var(--ivory);
+    background-color: var(--rose-deep);
+}
+
+
+/* =========================================================
+   3. NAVIGATION BAR
+   ========================================================= */
 
 .navbar {
-    background-color: #c36b94;
+    position: relative;
+    z-index: 10;
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 40px;
+    padding: 24px clamp(28px, 5vw, 78px);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-mark {
+    color: var(--ivory);
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+    transition: color 0.3s ease, transform 0.4s ease;
+}
+
+.brand-group:hover .logo-mark {
+    color: var(--gold-light);
+    transform: rotate(12deg);
 }
 
 .navbar h2 {
-    color: white;
-    margin: 0;
+    color: var(--ivory);
+    font-size: clamp(23px, 2vw, 29px);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
 }
 
-.navbar a {
-    color: white;
+.navbar .links {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 38px);
+}
+
+.navbar .links a {
+    position: relative;
+    padding: 8px 0;
+    color: var(--ivory);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
     text-decoration: none;
-    margin-left: 25px;
+    opacity: 0.85;
+    transition: color 0.3s ease, opacity 0.3s ease;
 }
 
-.navbar a:hover {
-    color: black;
+.navbar .links a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    width: 0;
+    height: 1px;
+    background-color: var(--gold);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.navbar .links a:hover,
+.navbar .links a[aria-current="page"] {
+    color: var(--gold-light);
+    opacity: 1;
+}
+
+.navbar .links a:hover::after,
+.navbar .links a[aria-current="page"]::after {
+    width: 100%;
+}
+
+.page-nav {
+    background:
+        linear-gradient(
+            100deg,
+            rgba(27, 21, 23, 0.98),
+            rgba(44, 34, 37, 0.98)
+        );
+
+    border-bottom: 1px solid rgba(210, 178, 111, 0.22);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+}
+
+
+/* =========================================================
+   4. HOME PAGE HERO
+   ========================================================= */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--ivory);
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(10, 7, 8, 0.92) 0%,
+            rgba(10, 7, 8, 0.77) 28%,
+            rgba(10, 7, 8, 0.45) 48%,
+            rgba(10, 7, 8, 0.08) 76%,
+            rgba(10, 7, 8, 0.02) 100%
+        ),
+        url("Images/background photo.png");
+
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            var(--rose),
+            transparent
+        );
+
+    opacity: 0.75;
 }
 
 .content {
-    margin-left: 70px;
-    margin-top: 160px;
-    width: 50%;
+    position: relative;
+    z-index: 2;
+    width: min(590px, calc(100% - 56px));
+    margin-left: clamp(28px, 7vw, 110px);
+    margin-top: clamp(70px, 11vh, 130px);
+    margin-bottom: 90px;
+    animation: rise 1s ease both;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 0 0 20px;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.29em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 1px;
+    background-color: var(--gold);
 }
 
 .content h1 {
-    font-size: 50px;
+    max-width: 590px;
+    color: var(--ivory);
+    font-family: 'Fraunces', serif;
+    font-size: clamp(49px, 5.5vw, 78px);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.35);
 }
 
+.content h1 em {
+    color: var(--rose-light);
+    font-style: italic;
+    font-weight: 500;
+}
+
+.content .lede {
+    max-width: 475px;
+    margin: 28px 0 38px;
+    color: rgba(255, 250, 244, 0.86);
+    font-size: 16px;
+    line-height: 1.8;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.42);
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+
+/* =========================================================
+   5. HOME PAGE BUTTONS
+   ========================================================= */
+
 .btn {
-    background-color: #ff79ad;
-    color: black;
-    padding: 12px 25px;
+    min-height: 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 30px;
+    color: var(--espresso);
+    background-color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
     text-decoration: none;
-    border-radius: 5px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .btn:hover {
-    background-color: white;
+    color: var(--ivory);
+    background-color: var(--rose-deep);
+    border-color: var(--rose-deep);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.27);
 }
+
+.btn-ghost {
+    color: var(--ivory);
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 250, 244, 0.5);
+    box-shadow: none;
+}
+
+.btn-ghost:hover {
+    color: var(--espresso);
+    background-color: var(--ivory);
+    border-color: var(--ivory);
+}
+
+
+/* =========================================================
+   6. INNER PAGES
+   ========================================================= */
 
 .page {
-    width: 80%;
-    margin: 30px auto;
-    background-color: white;
-    min-height: 90vh;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(212, 131, 155, 0.12),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(210, 178, 111, 0.11),
+            transparent 30%
+        ),
+        var(--espresso);
+}
+
+.page-body {
+    position: relative;
+    width: min(1120px, 88%);
+    min-height: 75vh;
+    margin: 0 auto;
+
+    padding:
+        clamp(65px, 8vw, 100px)
+        clamp(24px, 5vw, 72px)
+        clamp(80px, 9vw, 115px);
+
     text-align: center;
-    padding-bottom: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(255, 250, 244, 0.98)
+        );
+
+    box-shadow: var(--shadow-large);
 }
 
-.page h1 {
-    color: #c36b94;
+.page-body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 72%;
+    max-width: 650px;
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            var(--rose-deep),
+            var(--gold),
+            transparent
+        );
+
+    transform: translateX(-50%);
 }
 
-table {
-    width: 70%;
-    margin: auto;
-    border-collapse: collapse;
+.page-body .kicker {
+    margin: 0 0 12px;
+    color: var(--rose-deep);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.27em;
+    text-transform: uppercase;
 }
 
-th, td {
-    border: 1px solid black;
-    padding: 12px;
+.page-body h1 {
+    color: var(--text);
+    font-size: clamp(44px, 5vw, 64px);
+    font-style: italic;
+    line-height: 1.1;
 }
 
-th {
-    background-color: #c36b94;
-    color: white;
+.page-body p.intro {
+    max-width: 650px;
+    margin: 25px auto 0;
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 1.85;
 }
 
-form {
-    width: 50%;
-    margin: auto;
+.page-body h2 {
+    position: relative;
+    display: inline-block;
+    margin: 55px 0 25px;
+    color: var(--rose-deep);
+    font-size: clamp(29px, 3vw, 38px);
+    font-style: italic;
+}
+
+.page-body h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 42px;
+    height: 1px;
+    background-color: var(--gold);
+    transform: translateX(-50%);
+}
+
+
+/* =========================================================
+   7. DECORATIVE DIVIDER
+   ========================================================= */
+
+.divider {
+    display: block;
+    margin: 18px 0 30px;
+    color: var(--gold);
+}
+
+.divider.center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =========================================================
+   8. ABOUT PAGE LIST
+   ========================================================= */
+
+.page-body ul {
+    max-width: 620px;
+    margin: 10px auto 0;
+    padding: 0;
+    list-style: none;
     text-align: left;
 }
 
-label {
-    display: block;
-    margin-top: 15px;
+.page-body ul li {
+    position: relative;
+    margin-bottom: 13px;
+    padding: 17px 20px 17px 54px;
+    color: var(--text-soft);
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    box-shadow: var(--shadow-small);
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-input, select {
-    width: 100%;
-    padding: 10px;
+.page-body ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    color: var(--rose-deep);
+    font-weight: 600;
+    transform: translateY(-50%);
 }
 
-button {
-    margin-top: 20px;
-    background-color: #c36b94;
-    color: white;
-    padding: 12px 25px;
-    border: none;
+.page-body ul li:hover {
+    color: var(--text);
+    background-color: var(--ivory);
+    border-color: rgba(210, 178, 111, 0.65);
+    transform: translateX(6px);
+    box-shadow: var(--shadow-medium);
 }
 
-/* Gallery flip cards */
-.gallery {
-    display: flex;
-    justify-content: center;
+
+/* =========================================================
+   9. FLOWER CATALOG CARDS
+   ========================================================= */
+
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
-    flex-wrap: wrap;
-    margin-top: 30px;
+    margin-top: 50px;
+    text-align: left;
+}
+
+.catalog-item {
+    position: relative;
+    min-height: 265px;
+    padding: 34px 28px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(250, 242, 234, 0.95)
+        );
+
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    box-shadow: var(--shadow-small);
+
+    transition:
+        border-color 0.35s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.catalog-item::before {
+    content: "";
+    position: absolute;
+    top: -45px;
+    right: -45px;
+    width: 115px;
+    height: 115px;
+    background-color: rgba(212, 131, 155, 0.1);
+    border-radius: 50%;
+
+    transition:
+        transform 0.45s ease,
+        background-color 0.45s ease;
+}
+
+.catalog-item::after {
+    content: "";
+    position: absolute;
+    left: 28px;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--gold),
+            var(--rose-deep)
+        );
+
+    transition: width 0.4s ease;
+}
+
+.catalog-item:hover {
+    border-color: rgba(210, 178, 111, 0.7);
+    transform: translateY(-9px);
+    box-shadow: var(--shadow-medium);
+}
+
+.catalog-item:hover::before {
+    background-color: rgba(210, 178, 111, 0.15);
+    transform: scale(1.25);
+}
+
+.catalog-item:hover::after {
+    width: calc(100% - 56px);
+}
+
+.catalog-item .tag {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 5px 11px;
+    color: var(--rose-deep);
+    background-color: rgba(212, 131, 155, 0.11);
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.catalog-item h3 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 28px;
+    font-style: italic;
+}
+
+.catalog-item p {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 20px;
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.catalog-item .price {
+    position: relative;
+    z-index: 1;
+    color: var(--rose-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   10. GALLERY
+   ========================================================= */
+
+.gallery-page-body {
+    width: min(1380px, 94%);
+    padding: 70px 55px 100px;
+    background: #fdf9f4;
+    border-radius: 24px 24px 0 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px;
+    margin-top: 55px;
 }
 
 .flip-card {
-    width: 220px;
-    height: 260px;
-    perspective: 1000px;
+    height: 430px;
+    perspective: 1500px;
+    transition: transform 0.35s ease;
+}
+
+.flip-card:hover {
+    transform: translateY(-12px);
+}
+
+.flip-card:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
 }
 
 .flip-inner {
+    position: relative;
     width: 100%;
     height: 100%;
-    position: relative;
-    transition: transform 0.8s;
     transform-style: preserve-3d;
+    transition: transform 0.8s ease;
 }
 
-.flip-card:hover .flip-inner {
+.flip-card:hover .flip-inner,
+.flip-card:focus .flip-inner {
     transform: rotateY(180deg);
 }
 
-.front, .back {
+.front,
+.back {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    position: absolute;
-    backface-visibility: hidden;
-    border-radius: 10px;
     overflow: hidden;
+    border: 1px solid rgba(210, 178, 111, 0.45);
+    border-radius: 19px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 26px 60px rgba(33, 20, 25, 0.2);
 }
 
 .front img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s ease;
+}
+
+.flip-card:hover .front img {
+    transform: scale(1.08);
+}
+
+.front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(15, 8, 11, 0.88),
+            transparent 65%
+        );
+}
+
+.front-label {
+    position: absolute;
+    left: 24px;
+    bottom: 45px;
+    z-index: 2;
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.front-price {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    z-index: 2;
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.gallery-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    padding: 7px 13px;
+    color: var(--espresso);
+    background: var(--gold-light);
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
 }
 
 .back {
-    background-color: #c36b94;
-    color: white;
-    transform: rotateY(180deg);
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    padding: 35px 30px;
+    color: white;
+    text-align: center;
+    transform: rotateY(180deg);
+}
+
+.back::after {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    z-index: -2;
+    background-image: var(--card-image);
+    background-size: cover;
+    background-position: center;
+    filter: blur(14px);
+    transform: scale(1.12);
+}
+
+.back::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(25, 12, 17, 0.58);
+}
+
+.back-star {
+    color: var(--gold-light);
+    font-size: 27px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.bouquet-type {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.back h3 {
+    margin: 10px 0 15px;
+    color: white;
+    font-size: 34px;
+    font-style: italic;
+}
+
+.back p {
+    max-width: 290px;
+    margin: 0 0 24px;
+    color: white;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.back a {
+    min-height: 43px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 22px;
+    color: var(--espresso);
+    background: var(--gold-light);
+    border: 1px solid var(--gold-light);
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 25px rgba(20, 8, 12, 0.22);
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.back a:hover {
+    color: white;
+    background: transparent;
+    border-color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(20, 8, 12, 0.3);
+}
+
+
+/* =========================================================
+   11. ORDER FORM
+   ========================================================= */
+
+form {
+    position: relative;
+    max-width: 600px;
+    margin: 48px auto 0;
+    padding: 38px 42px 43px;
+    text-align: left;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(250, 242, 234, 0.95)
+        );
+
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    box-shadow: var(--shadow-medium);
+}
+
+form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 86%;
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            var(--rose-deep),
+            transparent
+        );
+
+    transform: translateX(-50%);
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: var(--rose-deep);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+form label:first-of-type {
+    margin-top: 0;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    color: var(--text);
+    background-color: rgba(255, 255, 255, 0.88);
+    border: 1px solid #ded0d2;
+    border-radius: 7px;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+input:hover,
+select:hover {
+    border-color: rgba(145, 76, 97, 0.5);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--rose-deep);
+    box-shadow: 0 0 0 4px rgba(212, 131, 155, 0.14);
+    transform: translateY(-1px);
+}
+
+button[type="submit"] {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px 30px;
+    color: var(--ivory);
+
+    background:
+        linear-gradient(
+            100deg,
+            var(--rose-deep),
+            var(--rose-dark)
+        );
+
+    border: none;
+    border-radius: 50px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(113, 56, 74, 0.24);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 32px rgba(113, 56, 74, 0.32);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   12. FOOTER
+   ========================================================= */
+
+footer {
+    position: relative;
+    padding: 70px clamp(28px, 5vw, 70px) 0;
+    color: rgba(255, 250, 244, 0.68);
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(212, 131, 155, 0.1),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #171113,
+            #241a1d
+        );
+}
+
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(900px, 75%);
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            transparent
+        );
+
+    transform: translateX(-50%);
+}
+
+.footer-grid {
+    max-width: 1140px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr 1fr;
+    gap: clamp(35px, 5vw, 75px);
+    margin: 0 auto;
+    padding-bottom: 50px;
+    text-align: left;
+    border-bottom: 1px solid rgba(210, 178, 111, 0.2);
+}
+
+.footer-brand .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.footer-brand .brand {
+    color: var(--ivory);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+}
+
+.footer-brand p {
+    max-width: 360px;
+    margin: 0;
+    color: rgba(255, 250, 244, 0.62);
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.footer-col h4 {
+    margin: 0 0 20px;
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+}
+
+.footer-col > a,
+.footer-col > p {
+    display: block;
+    margin: 0 0 7px;
+    color: rgba(255, 250, 244, 0.67);
+    font-size: 13px;
+    line-height: 1.9;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-col > a:hover {
+    color: var(--gold-light);
+    transform: translateX(4px);
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 20px;
+}
+
+.footer-social a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold);
+    border: 1px solid rgba(210, 178, 111, 0.38);
+    border-radius: 50%;
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: var(--espresso);
+    background-color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.footer-bottom {
+    max-width: 1140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+    padding: 23px 0;
+    color: rgba(255, 250, 244, 0.4);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+}
+
+
+/* =========================================================
+   13. LARGE SCREENS
+   ========================================================= */
+
+@media (min-width: 1350px) {
+    .gallery {
+        grid-template-columns: repeat(4, minmax(240px, 1fr));
+    }
+
+    .flip-card {
+        height: 420px;
+    }
+}
+
+
+/* =========================================================
+   14. TABLETS
+   ========================================================= */
+
+@media (max-width: 1050px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(230px, 1fr));
+    }
+
+    .gallery-page-body {
+        padding: 65px 38px 85px;
+    }
+}
+
+@media (max-width: 950px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+
+    .navbar .links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .content {
+        margin-top: clamp(55px, 8vh, 90px);
+    }
+
+    .catalog {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: 1.2fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* =========================================================
+   15. SMALL TABLETS
+   ========================================================= */
+
+@media (max-width: 760px) {
+    .gallery-page-body {
+        width: 94%;
+        padding: 58px 24px 75px;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .gallery {
+        gap: 27px;
+    }
+}
+
+
+/* =========================================================
+   16. MOBILE PHONES
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .hero {
+        min-height: 100svh;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(10, 7, 8, 0.9) 0%,
+                rgba(10, 7, 8, 0.72) 58%,
+                rgba(10, 7, 8, 0.35) 100%
+            ),
+            url("Images/background photo.png");
+
+        background-position: 63% center;
+    }
+
+    .navbar {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .navbar .links {
+        gap: 10px 18px;
+    }
+
+    .navbar .links a {
+        font-size: 9px;
+        letter-spacing: 0.13em;
+    }
+
+    .content {
+        width: auto;
+        margin: auto 25px 65px;
+    }
+
+    .content h1 {
+        font-size: clamp(42px, 12vw, 57px);
+    }
+
+    .content .lede {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+    }
+
+    .btn {
+        padding: 12px 23px;
+    }
+
+    .page-body {
+        width: 92%;
+        padding: 58px 22px 70px;
+    }
+
+    .page-body h1 {
+        font-size: 45px;
+    }
+
+    .catalog {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-item {
+        min-height: auto;
+    }
+
+    form {
+        padding: 30px 22px 35px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+
+
+/* =========================================================
+   17. GALLERY ON PHONES
+   ========================================================= */
+
+@media (max-width: 650px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        max-width: 410px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .flip-card {
+        height: 430px;
+    }
+
+    .gallery-page-body {
+        width: 94%;
+        padding: 55px 22px 70px;
+    }
+}
+
+
+/* =========================================================
+   18. VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+    .navbar h2 {
+        font-size: 22px;
+    }
+
+    .navbar .links {
+        gap: 8px 13px;
+    }
+
+    .content h1 {
+        font-size: 40px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .page-body {
+        width: 95%;
+    }
+
+    .gallery-page-body {
+        width: 96%;
+        padding: 50px 16px 65px;
+    }
+
+    .flip-card {
+        height: 390px;
+    }
+
+    .front-label {
+        left: 20px;
+        right: 20px;
+        font-size: 26px;
+    }
+
+    .front-price {
+        left: 20px;
+    }
+
+    .back {
+        padding: 27px 22px;
+    }
+
+    .back h3 {
+        font-size: 29px;
+    }
+
+    .back p {
+        font-size: 13px;
+        line-height: 1.62;
+    }
+
+    .back a {
+        padding: 10px 18px;
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================================
+   19. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

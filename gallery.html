@@ -1,66 +1,841 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Gallery</title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore beautiful hand-tied flower bouquets created by Maua Atelier in Nairobi.">
+
+    <title>Gallery — Maua Atelier</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="page">
-    <div class="navbar">
-        <h2>Maua Atelier</h2>
-        <div>
+
+    <!-- ================================
+         NAVIGATION BAR
+         ================================ -->
+
+    <nav class="navbar page-nav" aria-label="Main navigation">
+
+        <a class="brand-group"
+           href="index.html"
+           aria-label="Go to Maua Atelier home page">
+
+            <svg class="logo-mark"
+                 width="26"
+                 height="26"
+                 viewBox="0 0 40 40"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+                <g fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.2">
+
+                    <ellipse cx="20"
+                             cy="11"
+                             rx="6"
+                             ry="9"/>
+
+                    <ellipse cx="20"
+                             cy="11"
+                             rx="6"
+                             ry="9"
+                             transform="rotate(72 20 20)"/>
+
+                    <ellipse cx="20"
+                             cy="11"
+                             rx="6"
+                             ry="9"
+                             transform="rotate(144 20 20)"/>
+
+                    <ellipse cx="20"
+                             cy="11"
+                             rx="6"
+                             ry="9"
+                             transform="rotate(216 20 20)"/>
+
+                    <ellipse cx="20"
+                             cy="11"
+                             rx="6"
+                             ry="9"
+                             transform="rotate(288 20 20)"/>
+
+                </g>
+
+                <circle cx="20"
+                        cy="20"
+                        r="2.6"
+                        fill="currentColor"/>
+
+            </svg>
+
+            <h2>Maua Atelier</h2>
+
+        </a>
+
+
+        <div class="links">
+
             <a href="index.html">Home</a>
+
             <a href="flowers.html">Flowers</a>
-            <a href="gallery.html">Gallery</a>
+
+            <a href="gallery.html"
+               aria-current="page">Gallery</a>
+
             <a href="order.html">Order</a>
+
             <a href="about.html">About Us</a>
+
         </div>
-    </div>
 
-    <h1>Flower Gallery</h1>
-    <p>Hover over each card to view the caption.</p>
+    </nav>
 
-    <div class="gallery">
 
-        <div class="flip-card">
-            <div class="flip-inner">
-                <div class="front">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK_WpaEsCiRcgniNnOzQZkpt6oGzGwIIP4bg&s">
+    <!-- ================================
+         GALLERY PAGE CONTENT
+         ================================ -->
+
+    <main class="page-body gallery-page-body">
+
+        <p class="kicker">
+            Our Signature Arrangements
+        </p>
+
+        <h1>Flower Gallery</h1>
+
+
+        <!-- Decorative flower divider -->
+
+        <svg class="divider center"
+             width="120"
+             height="20"
+             viewBox="0 0 140 24"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+            <path d="M0 12H50"
+                  stroke="currentColor"
+                  stroke-width="1"/>
+
+            <path d="M70 4C70 4 76 9 70 14C64 9 70 4 70 4Z"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  fill="none"/>
+
+            <path d="M90 12H140"
+                  stroke="currentColor"
+                  stroke-width="1"/>
+
+        </svg>
+
+
+        <p class="intro">
+
+            Discover thoughtfully composed bouquets for love, celebration,
+            appreciation and life's most meaningful moments. Hover over each
+            arrangement to reveal its story.
+
+        </p>
+
+
+        <!-- ================================
+             FLOWER GALLERY CARDS
+             ================================ -->
+
+        <section class="gallery"
+                 aria-label="Maua Atelier bouquet gallery">
+
+
+            <!-- 1. BLENDED BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/blended bouquet.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/blended bouquet.png"
+                             alt="Elegant blended flower bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Blended Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Signature Collection
+                        </span>
+
+                        <h3>Blended Bouquet</h3>
+
+                        <p>
+                            A beautifully balanced composition of complementary
+                            flowers, colours and textures. Perfect when you want
+                            one unforgettable bouquet for a truly special moment.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
                 </div>
-                <div class="back">
-                    <h3>Rose Bouquet</h3>
-                    <p>Best for anniversaries and romantic occasions.</p>
+
+            </article>
+
+
+            <!-- 2. RED ROSE BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/red roses.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/red roses.png"
+                             alt="Elegant red rose bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Red Rose Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Timeless Love
+                        </span>
+
+                        <h3>Red Rose Bouquet</h3>
+
+                        <p>
+                            Rich red roses arranged into a luxurious bouquet that
+                            expresses deep love and devotion. Perfect for
+                            anniversaries, proposals and unforgettable romantic
+                            moments.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
                 </div>
+
+            </article>
+
+
+            <!-- 3. CALLA LILY BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/calla liliies.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/calla liliies.png"
+                             alt="Elegant calla lily bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Calla Lily Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Sculptural Elegance
+                        </span>
+
+                        <h3>Calla Lily Bouquet</h3>
+
+                        <p>
+                            Sleek calla lilies arranged with quiet sophistication.
+                            A graceful choice for weddings, formal celebrations
+                            and refined expressions of appreciation.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 4. CARNATION BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/carnation.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/carnation.png"
+                             alt="Colourful carnation bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Carnation Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Lasting Affection
+                        </span>
+
+                        <h3>Carnation Bouquet</h3>
+
+                        <p>
+                            Beautifully ruffled carnations filled with colour,
+                            warmth and enduring charm. Ideal for birthdays,
+                            appreciation gifts and heartfelt family celebrations.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 5. LILY BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/lilly.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/lilly.png"
+                             alt="Fresh lily bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Lily Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Fragrant Beauty
+                        </span>
+
+                        <h3>Lily Bouquet</h3>
+
+                        <p>
+                            Majestic lilies with graceful petals and a beautiful
+                            fragrance. An impressive gift for birthdays,
+                            congratulations and meaningful celebrations.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 6. PEONY BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/peonies.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/peonies.png"
+                             alt="Luxurious pink peony bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Peony Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Luxurious Romance
+                        </span>
+
+                        <h3>Peony Bouquet</h3>
+
+                        <p>
+                            Lush, cloud-like peonies gathered into a romantic
+                            statement arrangement. Made for weddings,
+                            anniversaries and beautifully unforgettable occasions.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 7. PINK ROSE BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/pink roses.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/pink roses.png"
+                             alt="Soft pink rose bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Pink Rose Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Graceful Affection
+                        </span>
+
+                        <h3>Pink Rose Bouquet</h3>
+
+                        <p>
+                            Soft pink roses arranged with effortless elegance.
+                            A beautiful expression of admiration, gratitude,
+                            friendship and gentle affection.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 8. TULIP BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/tulips.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/tulips.png"
+                             alt="Beautiful colourful tulip bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Tulip Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Fresh Celebration
+                        </span>
+
+                        <h3>Tulip Bouquet</h3>
+
+                        <p>
+                            Bright and graceful tulips arranged to bring colour,
+                            hope and happiness to graduations, birthdays,
+                            congratulations and joyful new beginnings.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 9. WHITE ROSE BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/white roses.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/white roses.png"
+                             alt="Elegant white rose bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            White Rose Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Pure Elegance
+                        </span>
+
+                        <h3>White Rose Bouquet</h3>
+
+                        <p>
+                            Refined white roses symbolising sincerity, peace
+                            and new beginnings. Perfect for weddings,
+                            elegant celebrations and thoughtful gestures.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 10. ZINNIA BOUQUET -->
+
+            <article class="flip-card"
+                     tabindex="0"
+                     style="--card-image: url('Images/zinnias.png');">
+
+                <div class="flip-inner">
+
+                    <div class="front">
+
+                        <img src="Images/zinnias.png"
+                             alt="Vibrant zinnia bouquet"
+                             loading="lazy">
+
+                        <span class="front-label">
+                            Zinnia Bouquet
+                        </span>
+
+                    </div>
+
+
+                    <div class="back">
+
+                        <span class="back-star">✦</span>
+
+                        <span class="bouquet-type">
+                            Garden Celebration
+                        </span>
+
+                        <h3>Zinnia Bouquet</h3>
+
+                        <p>
+                            Vibrant zinnias arranged in a lively garden-inspired
+                            bouquet. Perfect for friendship gifts, joyful
+                            gatherings and colourful celebrations.
+                        </p>
+
+                        <a href="order.html">
+                            Order This Bouquet
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================
+         FOOTER
+         ================================ -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-col footer-brand">
+
+                <div class="brand-group">
+
+                    <svg class="logo-mark"
+                         width="22"
+                         height="22"
+                         viewBox="0 0 40 40"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+
+                        <g fill="none"
+                           stroke="currentColor"
+                           stroke-width="1.2">
+
+                            <ellipse cx="20"
+                                     cy="11"
+                                     rx="6"
+                                     ry="9"/>
+
+                            <ellipse cx="20"
+                                     cy="11"
+                                     rx="6"
+                                     ry="9"
+                                     transform="rotate(72 20 20)"/>
+
+                            <ellipse cx="20"
+                                     cy="11"
+                                     rx="6"
+                                     ry="9"
+                                     transform="rotate(144 20 20)"/>
+
+                            <ellipse cx="20"
+                                     cy="11"
+                                     rx="6"
+                                     ry="9"
+                                     transform="rotate(216 20 20)"/>
+
+                            <ellipse cx="20"
+                                     cy="11"
+                                     rx="6"
+                                     ry="9"
+                                     transform="rotate(288 20 20)"/>
+
+                        </g>
+
+                        <circle cx="20"
+                                cy="20"
+                                r="2.6"
+                                fill="currentColor"/>
+
+                    </svg>
+
+                    <span class="brand">
+                        Maua Atelier
+                    </span>
+
+                </div>
+
+
+                <p>
+                    Hand-tied floral arrangements composed with intention —
+                    for weddings, milestones and the everyday moments
+                    worth marking.
+                </p>
+
             </div>
-        </div>
 
-        <div class="flip-card">
-            <div class="flip-inner">
-                <div class="front">
-                    <img src="https://cdn.bloomsflora.com/uploads/product/bloomsflora/12851_10_12851.webp">
-                </div>
-                <div class="back">
-                    <h3>Lily Bouquet</h3>
-                    <p>Perfect for birthdays and appreciation gifts.</p>
-                </div>
+
+            <div class="footer-col">
+
+                <h4>Quick Links</h4>
+
+                <a href="index.html">Home</a>
+
+                <a href="flowers.html">Flowers</a>
+
+                <a href="gallery.html">Gallery</a>
+
+                <a href="order.html">Order</a>
+
+                <a href="about.html">About Us</a>
+
             </div>
-        </div>
 
-        <div class="flip-card">
-            <div class="flip-inner">
-                <div class="front">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUxmNIaqRa1F62G1jwx3N7NN5XpzfJFockKQ&s">
+
+            <div class="footer-col">
+
+                <h4>Visit &amp; Contact</h4>
+
+                <p>Kilimani, Nairobi, Kenya</p>
+
+                <a href="tel:+254700000000">
+                    +254 700 000 000
+                </a>
+
+                <a href="mailto:hello@mauaatelier.com">
+                    hello@mauaatelier.com
+                </a>
+
+
+                <div class="footer-social">
+
+                    <a href="#"
+                       aria-label="Instagram">
+
+                        <svg width="14"
+                             height="14"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6"
+                             aria-hidden="true">
+
+                            <rect x="3"
+                                  y="6"
+                                  width="18"
+                                  height="14"
+                                  rx="2"/>
+
+                            <path d="M8 6l1.5-2h5L16 6"/>
+
+                            <circle cx="12"
+                                    cy="13"
+                                    r="3.5"/>
+
+                        </svg>
+
+                    </a>
+
+
+                    <a href="#"
+                       aria-label="Facebook">
+
+                        <svg width="10"
+                             height="14"
+                             viewBox="0 0 12 18"
+                             fill="currentColor"
+                             aria-hidden="true">
+
+                            <path d="M8 18v-8h2.6l.4-3H8V5.3C8 4.4 8.3 3.8 9.6 3.8H11V1.1C10.7 1 9.8 1 8.7 1 6.4 1 5 2.4 5 5v2H2.4v3H5v8h3z"/>
+
+                        </svg>
+
+                    </a>
+
+
+                    <a href="#"
+                       aria-label="WhatsApp">
+
+                        <svg width="14"
+                             height="14"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6"
+                             aria-hidden="true">
+
+                            <path d="M4 4h16v12H8l-4 4V4z"/>
+
+                        </svg>
+
+                    </a>
+
                 </div>
-                <div class="back">
-                    <h3>Tulip Bouquet</h3>
-                    <p>Beautiful for graduations and celebrations.</p>
-                </div>
+
             </div>
+
         </div>
 
-    </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                &copy; 2026 Maua Atelier. All rights reserved.
+            </span>
+
+            <span>
+                Composed with intention — Nairobi
+            </span>
+
+        </div>
+
+    </footer>
+
 </div>
 
 </body>
+
 </html>
